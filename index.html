@@ -24,76 +24,135 @@ header{
   position:sticky;top:0;z-index:30;
   background:rgba(251,248,242,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
-  padding:calc(12px + var(--sat)) 16px 12px;
+  padding:calc(12px + var(--sat)) 16px 10px;
 }
-.h-row{display:flex;align-items:center;gap:12px;max-width:820px;margin:0 auto}
+.h-row{display:flex;align-items:center;gap:10px;max-width:820px;margin:0 auto}
 .h-title{font-size:20px;font-weight:700;letter-spacing:.06em}
 .h-count{font-size:12.5px;color:var(--ink3);white-space:nowrap;flex:1}
 .h-sub{font-size:12.5px;color:var(--ink3);max-width:820px;margin:3px auto 0}
-#rand{
-  display:none;align-items:center;gap:6px;height:38px;padding:0 16px;
-  border:none;border-radius:999px;background:var(--ink);color:#fff;
-  font-size:14px;letter-spacing:.08em;cursor:pointer;flex-shrink:0;
-  box-shadow:0 4px 14px rgba(43,33,23,.25);
+.chips{display:flex;gap:6px;flex-wrap:wrap;max-width:820px;margin:10px auto 0}
+.chip{
+  border:1px solid var(--line2);background:var(--accent-soft);color:var(--ink2);
+  font-size:12.5px;padding:5px 13px;border-radius:999px;cursor:pointer;user-select:none;
 }
-html.js #rand{display:inline-flex}
-#rand:active{transform:scale(.96)}
-.wrap{max-width:820px;margin:16px auto 0;padding:0 16px calc(30px + var(--sab))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;scroll-margin-top:110px}
-.card-head{padding:16px 16px 12px;cursor:pointer}
+html:not(.js) .chip{display:none}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wrap{max-width:820px;margin:16px auto 0;padding:0 16px calc(96px + var(--sab))}
+.idx-h{font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.25em;margin:4px 2px 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;scroll-margin-top:150px}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%{background:#ffefc9}100%{background:var(--panel)}}
+.card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 16px;cursor:pointer}
 html:not(.js) .card-head{cursor:default}
-.card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card-no{font-family:ui-monospace,monospace;font-size:11px;color:var(--ink3)}
-.card-title{font-size:18px;font-weight:700;line-height:1.5}
+.card-title{font-size:17px;font-weight:700;line-height:1.5}
 .badge{font-size:11px;background:var(--accent-soft);border:1px solid var(--line2);color:var(--accent);border-radius:6px;padding:2px 8px;white-space:nowrap}
 .badge.new{background:#8a5a2b;color:#fff;border-color:#8a5a2b}
-.tag{font-size:11px;color:var(--ink3);background:var(--chip,#f3ece1);border-radius:6px;padding:2px 8px}
-.card-sum{font-size:13.5px;color:var(--ink2);margin-top:8px}
-.more{display:none;font-size:13px;color:var(--accent);margin-top:8px}
-html.js .more{display:inline-block}
-.card-body{border-top:1px solid var(--line);padding:16px;background:#fff}
+.badge.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag{font-size:11px;color:var(--ink3);background:#f3ece1;border-radius:6px;padding:2px 8px}
+.card-body{padding:0 16px 16px}
 html.js .card-body{display:none}
 html.js .card.open .card-body{display:block}
-/* 「對照原文」：JS 環境下原文預設收埋，撳掣先彈出；冇 JS 則全部展開 */
-html.js .orig{display:none}
-html.js .orig.show{display:block}
-.orig-btn{margin:0 0 14px}
-.sec{margin-bottom:16px}
+.card-tr{border:1px dashed var(--line2);border-radius:10px;padding:12px 14px;background:#fff;cursor:pointer}
+html:not(.js) .card-tr{cursor:default}
+.card-tr:active{background:var(--accent-soft)}
+.tr-hint{font-size:12px;color:var(--accent);margin-top:8px;letter-spacing:.1em}
 .sec-h{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.25em;margin-bottom:8px;display:flex;align-items:center;gap:10px}
 .sec-h::after{content:"";flex:1;border-top:1px dashed var(--line)}
-.sec p{font-size:16px;text-align:justify}
+.card-tr p{font-size:16px;text-align:justify}
 .verse{background:var(--accent-soft);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;font-size:16px;margin-bottom:10px}
-.btnrow{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}
+.orig-data{display:none}
+html:not(.js) .orig-data{display:block;margin-top:14px}
+.orig-data p{font-size:16px;text-align:justify}
 .btn{
-  display:inline-flex;align-items:center;height:40px;padding:0 18px;
+  display:inline-flex;align-items:center;height:42px;padding:0 18px;
   border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);
-  font-size:14px;
+  font-size:14px;cursor:pointer;
 }
 .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-rand{
+  display:none;align-items:center;height:42px;padding:0 18px;
+  border:none;border-radius:999px;background:var(--ink);color:#fff;
+  font-size:14.5px;letter-spacing:.05em;cursor:pointer;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(43,33,23,.25);
+}
+.btn-rand.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+html.js .btn-rand{display:inline-flex}
+.btn-rand:active{transform:scale(.96)}
+.btn-rand:disabled{opacity:.35;pointer-events:none}
+/* 底部 fixed bar：兩個隨機掣＋當前經 */
+.bottombar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;
+  justify-content:space-between;gap:10px;
+  padding:10px 16px calc(10px + var(--sab));
+  background:rgba(251,248,242,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+}
+html.js .bottombar{display:flex}
+.bar-info{flex:1;text-align:center;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 footer{border-top:1px solid var(--line);padding:24px 16px calc(26px + var(--sab));text-align:center;font-size:12.5px;color:var(--ink3);line-height:2}
+/* ---- modal：點語譯出原文，點框外關閉 ---- */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(43,33,23,.5);display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.modal-box{
+  background:var(--panel);width:100%;max-width:640px;max-height:82vh;overflow-y:auto;
+  border-radius:18px 18px 0 0;padding:18px 18px 0;
+  animation:up .22s ease-out;
+}
+@media(min-width:640px){.modal{align-items:center}.modal-box{border-radius:18px;margin:20px;padding-bottom:4px}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.modal-badges{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.modal-title{font-size:18px;font-weight:700;margin:4px 0 10px;line-height:1.5;padding-right:28px}
+.modal-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.modal-x{position:sticky;float:right;top:0;border:none;background:none;font-size:18px;color:var(--ink3);cursor:pointer;padding:0 4px}
+.modal-foot{
+  position:sticky;bottom:0;margin:16px calc(-1 * 18px) 0;padding:12px 18px calc(12px + var(--sab));
+  background:rgba(251,248,242,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;
+}
+@media(min-width:640px){.modal-foot{padding-bottom:12px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="h-row">
-    <div>
-      <div class="h-title">佛典故事集</div>
-    </div>
+    <div class="h-title">佛典故事集</div>
     <div class="h-count" id="count">共 3 則</div>
-    <button id="rand" type="button">🎲 隨機一則</button>
   </div>
-  <div class="h-sub">漢譯佛典中的故事與譬喻 · 原文據 CBETA 電子佛典</div>
+  <div class="h-sub">漢譯佛典中的故事與譬喻 · 原文據 CBETA 電子佛典 · 點語譯對照原文</div>
+  <div class="chips" id="chips"></div>
 </header>
 
 <div class="wrap">
+  <div class="idx-h">目 錄</div>
   <main id="list">
 <!--__STATIC_CARDS__-->
-<article class="card" id="c-T0211_001"><div class="card-head"><div class="card-top"><span class="card-no">001</span><span class="card-title">無常品第一·天帝釋五衰</span><span class="badge">法句譬喻經</span><span class="tag">無常</span><span class="tag">天帝釋</span><span class="tag">五衰</span><span class="tag">三皈依</span><span class="tag">須陀洹</span></div><div class="card-sum">天帝釋五衰相現，臨墮驢胎，至誠三皈依佛，罪畢還天，聞無常偈得初果。</div><span class="more">展開全文 ▾</span></div><div class="card-body"><div class="sec"><div class="sec-h">語 譯</div><p>從前，天界的天帝釋，身上忽然出現五種衰敗的徵兆。他心裡很清楚，自己的天福快用完了，壽命將盡，很快就要墮落到人間，投胎到一個做陶器的匠人家裡，做一頭驢子。什麼叫五衰呢？第一是身上的光芒熄滅了，第二是頭上的花冠枯萎了，第三是坐在自己的寶座上覺得渾身不自在，第四是腋下開始流汗發臭，第五是塵土沾在身上。靠著這五件事，他知道自己的福報已經盡了，心裡非常愁苦憂慮。他心想，三界之中，能夠救濟眾生苦難的，就只有佛陀了。於是他立刻飛奔跑到佛陀那裡。那時候，佛陀正在靈鷲山耆闍崛山的石室裡打坐，進入了普濟一切眾生的三昧之中。天帝釋一見到佛陀，立刻五體投地，磕頭禮拜，趴在地上，用最至誠的心，三次皈命佛、法、聖眾。就在他還沒站起來的時候，命就斷了，神識一下子就到了陶匠家母驢的肚子裡，變成驢胎。那頭母驢掙脫了繩子，跑到放瓦坯的地方，把做好的陶器撞得稀巴爛。主人一看大怒，拿起棍子就打母驢，結果一打就把胎給打掉了，天帝釋的神識又馬上回到自己天帝的身體裡，五種衰相也消失了，又恢復成原來的天帝。佛陀從三昧中醒來，讚歎說：「太好了，天帝！你能夠在快要喪命的關頭皈命三寶，你過去的罪報已經了結，不用再受苦了。」這時候，世尊就說了這首偈頌：「世間所有的行為都是無常的，這就是興盛與衰敗的法則，只要有生，就一定有死，能夠滅除對生死的執著，才是最快樂的。就好像陶匠家，用泥土做成器皿一樣，所有東西最終都要壞掉，人的生命也是這樣。」帝釋天聽了這首偈，明白了無常的要義，通達了罪與福的變化，解開了興盛與衰敗的根本，遵從寂滅的修行，歡歡喜喜地接受，當下就證得了初果須陀洹道。</p></div><div class="sec"><div class="sec-h">原 文</div><p>昔者天帝釋五德離身，自知命盡當下生世間，在陶作家受驢胞胎。何謂五德？一者身上光滅，二者頭上華萎，三者不樂本坐，四者腋下汗臭，五者塵土著身。以此五事自知福盡，甚大愁憂。自念三界之中，濟人苦厄唯有佛耳，於是奔馳往到佛所。時佛在耆闍崛山石室中，坐禪入普濟三昧。天帝見佛，稽首作禮伏地，至心三自歸命佛法聖眾，未起之間其命忽出，便至陶家驢母腹中作子。時驢自解走瓦坏間破壞坏器，其主打之，尋時傷胎，其神即還入故身中，五德還備復為天帝。佛三昧覺，讚言：「善哉天帝！能於殞命之際歸命三尊，罪對已畢，不更勤苦。」爾時世尊以偈頌曰：「所行非常，謂興衰法，夫生輒死，此滅為樂。譬如陶家，埏埴作器，一切要壞，人命亦然。」帝釋聞偈，知無常之要，達罪福之變，解興衰之本，遵寂滅之行，歡喜奉受得須陀洹道。</p></div><div class="sec"><div class="sec-h">偈 頌</div><div class="verse">所行非常，謂興衰法，夫生輒死，此滅為樂。譬如陶家，埏埴作器，一切要壞，人命亦然。</div><div class="sec-h" style="margin-top:6px">偈頌白話</div><p>一切所作所為都是無常，這就是興衰的法則，有生就有死，能滅除生死執著才是快樂。就像陶匠用泥做器皿，一切終將壞滅，人的生命也是如此。</p></div><div class="btnrow"><a class="btn primary" href="https://cbetaonline.dila.edu.tw/zh/T0211_001" target="_blank" rel="noopener">CBETA 原文 ↗</a></div></div></article>
-<article class="card" id="c-T0211_003"><div class="card-head"><div class="card-top"><span class="card-no">002</span><span class="card-title">雙要品·心為法本</span><span class="badge">法句譬喻經</span><span class="tag">雙要品</span><span class="tag">心為法本</span><span class="tag">業果</span><span class="tag">影隨形</span><span class="tag">車轢轍</span></div><div class="card-sum">二比丘論心，一樂善一懷惡，佛說心為法本，惡如車轢轍、善如影隨形。</div><span class="more">展開全文 ▾</span></div><div class="card-body"><div class="sec"><div class="sec-h">語 譯</div><p>佛陀在舍衛國的時候，有兩個比丘在安靜的地方互相問訊，討論佛法。一個比丘說：我的心常常喜歡做善事，看到別人做善事，我就很歡喜地去幫助他。另一個比丘說：我的心常常懷著惡念，看到別人做善事，反而憎恨嫉妒他。佛陀在遠處用天耳通聽到了他們的對話，就把他們叫來，問他們心裡真實的想法。佛陀告訴他們說：你們自己說出了心裡的行為，善與惡的根源都是從心生起的。心是一切法的根本，心是最尊貴的，心主導一切。心裡起了惡念，馬上就會去行動去做，罪和苦就會自己追著你，就像車輪緊緊跟著牛的腳印一樣，寸步不離。心裡起了善念，馬上就會去行動去做，福和樂就會自己追著你，就像影子跟著身體一樣，永不分離。人往往自己不覺察，自己造作的就自己承受。就好比有人先有惡心，後來又生起善心，罪和福都會自己追逐著他，不會離開他的身體。就像人拿著手杖，影子不離身體，車子前行，車轍就跟著走，業報也是毫無差別。兩個比丘聽了之後，都感到慚愧懊悔，改過自新，精進修道，斷除了種種煩惱結使，最後證得了阿羅漢。</p></div><div class="sec"><div class="sec-h">原 文</div><p>佛在舍衛國時，有兩比丘在閑靜處共相問訊，論說佛法。一比丘曰：我心意常樂作善，見人為善歡喜助之。一比丘曰：我心意常懷惡念，見人為善反憎嫉之。時佛以天耳聞之，即呼二比丘問其本意。佛告曰：汝等自說心行，善惡之源皆由心起。心為法本，心尊心使，中心念惡，即行即施，罪苦自追，車轢于轍。中心念善，即行即施，福樂自追，如影隨形。人不自覺，自作自受，譬如有人先有惡心而後有善心，罪福皆自追逐，不離其身。如人執杖，影不離形，車行轍隨，業無差別。比丘聞已，慚愧自悔，改過自新，精進修道，斷諸結使，得阿羅漢。</p></div><div class="sec"><div class="sec-h">偈 頌</div><div class="verse">心為法本，心尊心使，中心念惡，即行即施，罪苦自追，車轢于轍。心為法本，心尊心使，中心念善，即行即施，福樂自追，如影隨形。</div><div class="sec-h" style="margin-top:6px">偈頌白話</div><p>心是一切法的根本，心最尊貴、心能主使一切。心中起惡念，便會付諸行動，罪苦就會追隨你，如車輪碾過車轍。心中起善念，便會付諸行動，福樂就會追隨你，如影子跟隨身體。</p></div><div class="btnrow"><a class="btn primary" href="https://cbetaonline.dila.edu.tw/zh/T0211_003" target="_blank" rel="noopener">CBETA 原文 ↗</a></div></div></article>
-<article class="card" id="c-T0211_019"><div class="card-head"><div class="card-top"><span class="card-no">003</span><span class="card-title">述佛品·佛如日出</span><span class="badge">法句譬喻經</span><span class="tag">述佛品</span><span class="tag">佛如日出</span><span class="tag">破暗</span><span class="tag">光明</span><span class="tag">須陀洹</span></div><div class="card-sum">外道見祇園光明謂為日出，佛說佛如日出破暗、法如火炬照迷，梵志聞四諦得法眼淨證須陀洹。</div><span class="more">展開全文 ▾</span></div><div class="card-body"><div class="sec"><div class="sec-h">語 譯</div><p>從前佛陀在舍衛國祇樹給孤獨園的時候，有一群外道的梵志，六師的弟子大概數十人，一大早出城遊行，遠遠看到祇園裡放出金色的光芒，照亮了整個林野，他們以為是太陽出來了，非常驚訝，互相說：今天太陽怎麼這麼早就出來了？太陽應該從東邊出來，怎麼光從西邊的祇園出來，實在太稀奇了。於是大家一起走過去看，到了祇園門口，才看到世尊端正盤坐，光明從身體放出，照徹林野，這不是日光也不是火光。佛陀看到他們來了，就告訴他們說：你們以為是日出嗎？佛陀就像日出一樣，破除一切黑暗，佛法就像火炬一樣，照亮所有迷惑的人。眾生的無明就像漫長的黑夜，久久處在暗室之中，只有佛陀出世，才像千個太陽同時照耀。你們外道拜火拜水，追求日月的光，卻不追求自己心裡的光明。我現在為你們說法，讓你們的心也發光。梵志們聽了之後，感到慚愧禮拜說：我們在黑暗中太久了，像瞎子摸象一樣，今天見到佛的光明，就像在黑暗中得到光明，像瞎子得到眼睛一樣。佛陀就為他們說四聖諦、十二因緣，開示生死的根本。梵志們當下在座位上得到法眼清淨，斷除了疑惑，歡歡喜喜地信受，證得了初果須陀洹，當下皈依三寶，成為佛的弟子。</p></div><div class="sec"><div class="sec-h">原 文</div><p>昔佛在舍衛國祇樹給孤獨園中，時有外道梵志六師弟子數十人，晨朝出城遊行至祇桓林外，遙見林中放金色光，晃耀天地，謂為日出，驚愕相謂言：今朝未分，何以日出？日當出東，今光出西，甚為希有。即共往觀，至祇園門，見世尊結加趺坐，光明從身出，照徹林野，非日月火光。佛見其來，告言：汝等謂為日出耶？佛如日出，破諸暗冥，佛法如炬，照諸迷者。眾生無明長夜，久處闇室，唯佛出世，如千日並照。汝等外道事火事水，求日月光，不求自心明。我今為汝說法，令汝心明。諸梵志聞已，慚愧禮拜，白言：我等在闇久矣，如盲摸象，今見佛光，如暗得明。佛即為說苦集滅道，四諦十二因緣，生死根本。諸梵志聞法歡喜，得法眼淨，斷疑結，得須陀洹道，即受三皈，奉行佛法。</p></div><div class="sec"><div class="sec-h">偈 頌</div><div class="verse">佛如日出，照破幽冥，法炬普明，開眾生眼，暗者得明，迷者得悟，如日照世，破諸暗冥。</div><div class="sec-h" style="margin-top:6px">偈頌白話</div><p>佛陀如日出般升起，照破一切幽暗，佛法如火炬普照光明，開啟眾生之眼，處於黑暗者得見光明，迷惑者得開悟，如太陽照世，破除一切黑暗。</p></div><div class="btnrow"><a class="btn primary" href="https://cbetaonline.dila.edu.tw/zh/T0211_019" target="_blank" rel="noopener">CBETA 原文 ↗</a></div></div></article>
+<article class="card" id="c-T0211_001" data-sutra="法句譬喻經" data-cbeta="https://cbetaonline.dila.edu.tw/zh/T0211_001"><div class="card-head"><span class="card-no">001</span><span class="card-title">無常品第一·天帝釋五衰</span><span class="badge">法句譬喻經</span></div><div class="card-body"><div class="card-tr"><div class="sec-h">語 譯</div><p>從前，天界的天帝釋，身上忽然出現五種衰敗的徵兆。他心裡很清楚，自己的天福快用完了，壽命將盡，很快就要墮落到人間，投胎到一個做陶器的匠人家裡，做一頭驢子。什麼叫五衰呢？第一是身上的光芒熄滅了，第二是頭上的花冠枯萎了，第三是坐在自己的寶座上覺得渾身不自在，第四是腋下開始流汗發臭，第五是塵土沾在身上。靠著這五件事，他知道自己的福報已經盡了，心裡非常愁苦憂慮。他心想，三界之中，能夠救濟眾生苦難的，就只有佛陀了。於是他立刻飛奔跑到佛陀那裡。那時候，佛陀正在靈鷲山耆闍崛山的石室裡打坐，進入了普濟一切眾生的三昧之中。天帝釋一見到佛陀，立刻五體投地，磕頭禮拜，趴在地上，用最至誠的心，三次皈命佛、法、聖眾。就在他還沒站起來的時候，命就斷了，神識一下子就到了陶匠家母驢的肚子裡，變成驢胎。那頭母驢掙脫了繩子，跑到放瓦坯的地方，把做好的陶器撞得稀巴爛。主人一看大怒，拿起棍子就打母驢，結果一打就把胎給打掉了，天帝釋的神識又馬上回到自己天帝的身體裡，五種衰相也消失了，又恢復成原來的天帝。佛陀從三昧中醒來，讚歎說：「太好了，天帝！你能夠在快要喪命的關頭皈命三寶，你過去的罪報已經了結，不用再受苦了。」這時候，世尊就說了這首偈頌：「世間所有的行為都是無常的，這就是興盛與衰敗的法則，只要有生，就一定有死，能夠滅除對生死的執著，才是最快樂的。就好像陶匠家，用泥土做成器皿一樣，所有東西最終都要壞掉，人的生命也是這樣。」帝釋天聽了這首偈，明白了無常的要義，通達了罪與福的變化，解開了興盛與衰敗的根本，遵從寂滅的修行，歡歡喜喜地接受，當下就證得了初果須陀洹道。</p><div class="tr-hint">📜 點擊對照原文</div></div><div class="card-tags" style="display:none"><span class="tag">無常</span><span class="tag">天帝釋</span><span class="tag">五衰</span><span class="tag">三皈依</span><span class="tag">須陀洹</span></div><div class="orig-data"><div class="sec-h">原 文</div><p>昔者天帝釋五德離身，自知命盡當下生世間，在陶作家受驢胞胎。何謂五德？一者身上光滅，二者頭上華萎，三者不樂本坐，四者腋下汗臭，五者塵土著身。以此五事自知福盡，甚大愁憂。自念三界之中，濟人苦厄唯有佛耳，於是奔馳往到佛所。時佛在耆闍崛山石室中，坐禪入普濟三昧。天帝見佛，稽首作禮伏地，至心三自歸命佛法聖眾，未起之間其命忽出，便至陶家驢母腹中作子。時驢自解走瓦坏間破壞坏器，其主打之，尋時傷胎，其神即還入故身中，五德還備復為天帝。佛三昧覺，讚言：「善哉天帝！能於殞命之際歸命三尊，罪對已畢，不更勤苦。」爾時世尊以偈頌曰：「所行非常，謂興衰法，夫生輒死，此滅為樂。譬如陶家，埏埴作器，一切要壞，人命亦然。」帝釋聞偈，知無常之要，達罪福之變，解興衰之本，遵寂滅之行，歡喜奉受得須陀洹道。</p><div class="sec"><div class="sec-h">偈 頌</div><div class="verse">所行非常，謂興衰法，夫生輒死，此滅為樂。譬如陶家，埏埴作器，一切要壞，人命亦然。</div><div class="sec-h" style="margin-top:6px">偈頌白話</div><p>一切所作所為都是無常，這就是興衰的法則，有生就有死，能滅除生死執著才是快樂。就像陶匠用泥做器皿，一切終將壞滅，人的生命也是如此。</p></div></div></div></article>
+<article class="card" id="c-T0211_003" data-sutra="法句譬喻經" data-cbeta="https://cbetaonline.dila.edu.tw/zh/T0211_003"><div class="card-head"><span class="card-no">002</span><span class="card-title">雙要品·心為法本</span><span class="badge">法句譬喻經</span></div><div class="card-body"><div class="card-tr"><div class="sec-h">語 譯</div><p>佛陀在舍衛國的時候，有兩個比丘在安靜的地方互相問訊，討論佛法。一個比丘說：我的心常常喜歡做善事，看到別人做善事，我就很歡喜地去幫助他。另一個比丘說：我的心常常懷著惡念，看到別人做善事，反而憎恨嫉妒他。佛陀在遠處用天耳通聽到了他們的對話，就把他們叫來，問他們心裡真實的想法。佛陀告訴他們說：你們自己說出了心裡的行為，善與惡的根源都是從心生起的。心是一切法的根本，心是最尊貴的，心主導一切。心裡起了惡念，馬上就會去行動去做，罪和苦就會自己追著你，就像車輪緊緊跟著牛的腳印一樣，寸步不離。心裡起了善念，馬上就會去行動去做，福和樂就會自己追著你，就像影子跟著身體一樣，永不分離。人往往自己不覺察，自己造作的就自己承受。就好比有人先有惡心，後來又生起善心，罪和福都會自己追逐著他，不會離開他的身體。就像人拿著手杖，影子不離身體，車子前行，車轍就跟著走，業報也是毫無差別。兩個比丘聽了之後，都感到慚愧懊悔，改過自新，精進修道，斷除了種種煩惱結使，最後證得了阿羅漢。</p><div class="tr-hint">📜 點擊對照原文</div></div><div class="card-tags" style="display:none"><span class="tag">雙要品</span><span class="tag">心為法本</span><span class="tag">業果</span><span class="tag">影隨形</span><span class="tag">車轢轍</span></div><div class="orig-data"><div class="sec-h">原 文</div><p>佛在舍衛國時，有兩比丘在閑靜處共相問訊，論說佛法。一比丘曰：我心意常樂作善，見人為善歡喜助之。一比丘曰：我心意常懷惡念，見人為善反憎嫉之。時佛以天耳聞之，即呼二比丘問其本意。佛告曰：汝等自說心行，善惡之源皆由心起。心為法本，心尊心使，中心念惡，即行即施，罪苦自追，車轢于轍。中心念善，即行即施，福樂自追，如影隨形。人不自覺，自作自受，譬如有人先有惡心而後有善心，罪福皆自追逐，不離其身。如人執杖，影不離形，車行轍隨，業無差別。比丘聞已，慚愧自悔，改過自新，精進修道，斷諸結使，得阿羅漢。</p><div class="sec"><div class="sec-h">偈 頌</div><div class="verse">心為法本，心尊心使，中心念惡，即行即施，罪苦自追，車轢于轍。心為法本，心尊心使，中心念善，即行即施，福樂自追，如影隨形。</div><div class="sec-h" style="margin-top:6px">偈頌白話</div><p>心是一切法的根本，心最尊貴、心能主使一切。心中起惡念，便會付諸行動，罪苦就會追隨你，如車輪碾過車轍。心中起善念，便會付諸行動，福樂就會追隨你，如影子跟隨身體。</p></div></div></div></article>
+<article class="card" id="c-T0211_019" data-sutra="法句譬喻經" data-cbeta="https://cbetaonline.dila.edu.tw/zh/T0211_019"><div class="card-head"><span class="card-no">003</span><span class="card-title">述佛品·佛如日出</span><span class="badge">法句譬喻經</span></div><div class="card-body"><div class="card-tr"><div class="sec-h">語 譯</div><p>從前佛陀在舍衛國祇樹給孤獨園的時候，有一群外道的梵志，六師的弟子大概數十人，一大早出城遊行，遠遠看到祇園裡放出金色的光芒，照亮了整個林野，他們以為是太陽出來了，非常驚訝，互相說：今天太陽怎麼這麼早就出來了？太陽應該從東邊出來，怎麼光從西邊的祇園出來，實在太稀奇了。於是大家一起走過去看，到了祇園門口，才看到世尊端正盤坐，光明從身體放出，照徹林野，這不是日光也不是火光。佛陀看到他們來了，就告訴他們說：你們以為是日出嗎？佛陀就像日出一樣，破除一切黑暗，佛法就像火炬一樣，照亮所有迷惑的人。眾生的無明就像漫長的黑夜，久久處在暗室之中，只有佛陀出世，才像千個太陽同時照耀。你們外道拜火拜水，追求日月的光，卻不追求自己心裡的光明。我現在為你們說法，讓你們的心也發光。梵志們聽了之後，感到慚愧禮拜說：我們在黑暗中太久了，像瞎子摸象一樣，今天見到佛的光明，就像在黑暗中得到光明，像瞎子得到眼睛一樣。佛陀就為他們說四聖諦、十二因緣，開示生死的根本。梵志們當下在座位上得到法眼清淨，斷除了疑惑，歡歡喜喜地信受，證得了初果須陀洹，當下皈依三寶，成為佛的弟子。</p><div class="tr-hint">📜 點擊對照原文</div></div><div class="card-tags" style="display:none"><span class="tag">述佛品</span><span class="tag">佛如日出</span><span class="tag">破暗</span><span class="tag">光明</span><span class="tag">須陀洹</span></div><div class="orig-data"><div class="sec-h">原 文</div><p>昔佛在舍衛國祇樹給孤獨園中，時有外道梵志六師弟子數十人，晨朝出城遊行至祇桓林外，遙見林中放金色光，晃耀天地，謂為日出，驚愕相謂言：今朝未分，何以日出？日當出東，今光出西，甚為希有。即共往觀，至祇園門，見世尊結加趺坐，光明從身出，照徹林野，非日月火光。佛見其來，告言：汝等謂為日出耶？佛如日出，破諸暗冥，佛法如炬，照諸迷者。眾生無明長夜，久處闇室，唯佛出世，如千日並照。汝等外道事火事水，求日月光，不求自心明。我今為汝說法，令汝心明。諸梵志聞已，慚愧禮拜，白言：我等在闇久矣，如盲摸象，今見佛光，如暗得明。佛即為說苦集滅道，四諦十二因緣，生死根本。諸梵志聞法歡喜，得法眼淨，斷疑結，得須陀洹道，即受三皈，奉行佛法。</p><div class="sec"><div class="sec-h">偈 頌</div><div class="verse">佛如日出，照破幽冥，法炬普明，開眾生眼，暗者得明，迷者得悟，如日照世，破諸暗冥。</div><div class="sec-h" style="margin-top:6px">偈頌白話</div><p>佛陀如日出般升起，照破一切幽暗，佛法如火炬普照光明，開啟眾生之眼，處於黑暗者得見光明，迷惑者得開悟，如太陽照世，破除一切黑暗。</p></div></div></div></article>
 <!--/__STATIC_CARDS__-->
   </main>
+</div>
+
+<nav class="bottombar">
+  <button class="btn-rand alt" id="randSutra" type="button" disabled>📖 本經隨機</button>
+  <span class="bar-info" id="barInfo">全部</span>
+  <button class="btn-rand" id="rand" type="button">🎲 全部隨機</button>
+</nav>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-x" id="modalX" type="button">✕</button>
+    <div class="modal-badges" id="modalBadges"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-tags" id="modalTags"></div>
+    <div id="modalBody"></div>
+    <div class="modal-foot">
+      <a class="btn" id="modalCbeta" href="#" target="_blank" rel="noopener">CBETA 原典 ↗</a>
+      <button class="btn primary" id="modalClose" type="button">關閉 ✕</button>
+    </div>
+  </div>
 </div>
 
 <footer>
@@ -103,14 +162,17 @@ footer{border-top:1px solid var(--line);padding:24px 16px calc(26px + var(--sab)
 
 <script>
 /* ============================================================
- * 本檔案為「純靜態優先」設計：
- *   - 冇 JS 環境（Telegram 預覽 / iOS Quick Look）：全部內容預設展開，可直接閱讀
- *   - 有 JS（Safari / Chrome）：卡片變手風琴（撳標題展開收合）＋「隨機一則」掣
+ * 交互（對照原版 V2 修正版）：
+ *   · 頂部經名 chips filter（冇則數、冇「只睇佛說」）
+ *   · 目錄 accordion：項目只得編號＋標題＋經名（冇 hashtag）
+ *   · 撳目錄項目 → 展開顯示語譯 → 撳語譯 → modal 顯示原文
+ *   · 撳框外 / ✕ / 關閉掣 / Esc 關 modal；modal 底部有 CBETA 原典 ↗
+ *   · 兩個隨機掣喺底部 fixed bar（全部隨機 / 本經隨機）
+ *   · 冇 JS：全部內容直接展開可讀（純靜態優先）
  *
  * build.py 合約（只有一個注入位）：
  *   用正則 <!--__STATIC_CARDS__-->[\s\S]*?<!--/__STATIC_CARDS__-->
- *   成段換成由 data/sutras.json 預渲染嘅卡片 HTML（renderer 喺 build.py 入面，
- *   Python 版係唯一 renderer，冇 JS 版要同步）。
+ *   成段換成由 data/sutras.json 預渲染嘅卡片 HTML（renderer 喺 build.py）。
  *
  * 每筆資料欄位（data/sutras.json）：
  *   id, title, sutra, tags[], content(一句摘要),
@@ -122,48 +184,92 @@ footer{border-top:1px solid var(--line);padding:24px 16px calc(26px + var(--sab)
 document.documentElement.classList.add('js');
 (function(){
   "use strict";
+  var $ = function(id){ return document.getElementById(id); };
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var currentSutra = "";
+
+  /* ---- 頂部經名 filter ---- */
+  var srcs = [];
+  cards.forEach(function(c){
+    var s = c.getAttribute('data-sutra');
+    if (s && srcs.indexOf(s) < 0) srcs.push(s);
+  });
+  srcs.sort();
+  var chipsEl = $('chips');
+  chipsEl.innerHTML = '<span class="chip on" data-s="">全部</span>' +
+    srcs.map(function(s){
+      return '<span class="chip" data-s="' + s.replace(/"/g,'&quot;') + '">' + s + '</span>';
+    }).join('');
+  Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(ch){
+    ch.addEventListener('click', function(){
+      currentSutra = ch.getAttribute('data-s');
+      Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(x){ x.classList.remove('on'); });
+      ch.classList.add('on');
+      applyFilter();
+    });
+  });
+  function applyFilter(){
+    cards.forEach(function(c){
+      c.style.display = (!currentSutra || c.getAttribute('data-sutra') === currentSutra) ? '' : 'none';
+    });
+    $('randSutra').disabled = !currentSutra;
+    $('barInfo').textContent = currentSutra || '全部';
+  }
+
+  /* ---- 目錄 accordion：單開 ---- */
   cards.forEach(function(c){
     var head = c.querySelector('.card-head');
-    if(!head) return;
     head.addEventListener('click', function(){
-      c.classList.toggle('open');
-      var m = c.querySelector('.more');
-      if(m) m.textContent = c.classList.contains('open') ? '收合 ▴' : '展開全文 ▾';
-    });
-  });
-  /* 對照原文：將每張卡嘅「原 文」section 包入 .orig 收埋，加個掣撳先彈 */
-  Array.prototype.forEach.call(document.querySelectorAll('.card'), function(c){
-    var secs = c.querySelectorAll('.sec');
-    for (var k = 0; k < secs.length; k++) {
-      var h = secs[k].querySelector('.sec-h');
-      if (h && h.textContent.replace(/\s/g, '') === '原文') {
-        var wrap = document.createElement('div');
-        wrap.className = 'orig';
-        secs[k].parentNode.insertBefore(wrap, secs[k]);
-        wrap.appendChild(secs[k]);
-        var btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'btn orig-btn'; btn.textContent = '📜 對照原文';
-        wrap.parentNode.insertBefore(btn, wrap);
-        btn.addEventListener('click', function(ev){
-          ev.stopPropagation();
-          wrap.classList.toggle('show');
-          btn.textContent = wrap.classList.contains('show') ? '收合原文 ▴' : '📜 對照原文';
-        });
-        break;
-      }
-    }
-  });
-  var randBtn = document.getElementById('rand');
-  if(randBtn && cards.length){
-    randBtn.addEventListener('click', function(){
-      var c = cards[Math.floor(Math.random()*cards.length)];
+      var was = c.classList.contains('open');
       cards.forEach(function(x){ x.classList.remove('open'); });
-      c.classList.add('open');
-      var m = c.querySelector('.more'); if(m) m.textContent = '收合 ▴';
-      c.scrollIntoView({behavior:'smooth', block:'start'});
+      if (!was) c.classList.add('open');
     });
+    var tr = c.querySelector('.card-tr');
+    if (tr) tr.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      openModal(c);
+    });
+  });
+
+  /* ---- modal ---- */
+  var modal = $('modal');
+  function openModal(c){
+    $('modalBadges').innerHTML =
+      '<span class="badge dark">' + c.querySelector('.card-no').textContent + '</span>' +
+      '<span class="badge">' + c.getAttribute('data-sutra') + '</span>';
+    $('modalTitle').textContent = c.querySelector('.card-title').textContent;
+    $('modalTags').innerHTML = c.querySelector('.card-tags').innerHTML;
+    $('modalBody').innerHTML = c.querySelector('.orig-data').innerHTML;
+    $('modalCbeta').href = c.getAttribute('data-cbeta') || '#';
+    modal.classList.add('show');
+    modal.querySelector('.modal-box').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
   }
+  function closeModal(){
+    modal.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  modal.addEventListener('click', function(ev){ if (ev.target === modal) closeModal(); });
+  $('modalX').addEventListener('click', closeModal);
+  $('modalClose').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeModal(); });
+
+  /* ---- 底部 bar：隨機（自動展開目標故事） ---- */
+  function randFrom(list){
+    if (!list.length) return;
+    var c = list[Math.floor(Math.random() * list.length)];
+    closeModal();
+    cards.forEach(function(x){ x.classList.remove('open'); });
+    c.classList.add('open');
+    c.scrollIntoView({behavior:'smooth', block:'start'});
+    c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+  }
+  $('rand').addEventListener('click', function(){ randFrom(cards); });
+  $('randSutra').addEventListener('click', function(){
+    randFrom(cards.filter(function(c){ return c.getAttribute('data-sutra') === currentSutra; }));
+  });
+
+  applyFilter();
 })();
 </script>
 </body>
