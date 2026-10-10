@@ -90,6 +90,12 @@ html.js .btn-rand{display:inline-flex}
 }
 html.js .bottombar{display:flex}
 .bar-info{flex:1;text-align:center;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statline{display:none;max-width:820px;margin:8px auto 0;font-size:12px;color:var(--ink3)}
+html.js .statline{display:block}
+.star{margin-left:auto;border:none;background:none;cursor:pointer;font-size:15px;color:var(--ink3);padding:2px 6px;border-radius:8px;white-space:nowrap;font-family:inherit}
+.star.on{color:#b8860b;font-weight:700}
+.toolrow{display:none;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+html.js .toolrow{display:flex}
 footer{border-top:1px solid var(--line);padding:24px 16px calc(26px + var(--sab));text-align:center;font-size:12.5px;color:var(--ink3);line-height:2}
 /* ---- modal：點語譯出原文，點框外關閉 ---- */
 .modal{position:fixed;inset:0;z-index:60;background:rgba(43,33,23,.5);display:none;align-items:flex-end;justify-content:center}
@@ -122,6 +128,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px calc(26px + var(--sab)
   </div>
   <div class="h-sub">漢譯佛典中的故事與譬喻 · 原文據 CBETA 電子佛典 · 點語譯對照原文</div>
   <div class="chips" id="chips"></div>
+  <div class="statline" id="statline"></div>
 </header>
 
 <div class="wrap">
@@ -208,6 +215,11 @@ footer{border-top:1px solid var(--line);padding:24px 16px calc(26px + var(--sab)
 <footer>
   資料來源：<a href="https://cbetaonline.dila.edu.tw/" target="_blank" rel="noopener">CBETA 電子佛典集成</a>（中華電子佛典協會）<br>
   本站為個人研讀用途，自動整理，如有錯漏請以 CBETA 原文為準。
+  <div class="toolrow">
+    <button class="btn" id="bkup" type="button">📤 備份觀看紀錄</button>
+    <button class="btn" id="rstr" type="button">📥 還原紀錄</button>
+    <input type="file" id="rstrFile" accept=".json,application/json" hidden>
+  </div>
 </footer>
 
 <script>
@@ -238,6 +250,47 @@ document.documentElement.classList.add('js');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var currentSutra = "";
 
+  /* ---- 觀看次數（localStorage；備份＝匯出 JSON，唔經任何 server） ---- */
+  var LS = "cbeta_counts_v1";
+  var counts = {};
+  try { counts = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) { counts = {}; }
+  var unreadOnly = false;
+  function saveCounts(){ try { localStorage.setItem(LS, JSON.stringify(counts)); } catch(e){} }
+  function cardId(c){ return c.id ? c.id.replace(/^c-/, "") : ""; }
+  function renderStar(btn){
+    var n = counts[btn.getAttribute("data-id")] || 0;
+    btn.textContent = n > 0 ? "★ ×" + n : "☆";
+    btn.classList.toggle("on", n > 0);
+  }
+  var statline = document.getElementById("statline");
+  function renderStats(){
+    var watched = 0, reread = 0;
+    cards.forEach(function(c){
+      var n = counts[cardId(c)] || 0;
+      if (n > 0) watched++;
+      if (n > 1) reread += n - 1;
+    });
+    statline.textContent = "已觀看 " + watched + " / " + cards.length + " 則" +
+      (reread ? " · 重讀 " + reread + " 次" : "") + "（紀錄只存喺呢部機，記得備份）";
+  }
+  cards.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "star";
+    b.setAttribute("data-id", cardId(c));
+    renderStar(b);
+    b.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var id = b.getAttribute("data-id");
+      counts[id] = (counts[id] || 0) + 1;
+      saveCounts(); renderStar(b); renderStats();
+      if (unreadOnly && counts[id] > 0) applyFilter();
+    });
+    var head = c.querySelector(".card-head");
+    if (head) head.appendChild(b);
+  });
+  renderStats();
+
   /* ---- 頂部經名 filter ---- */
   var srcs = [];
   cards.forEach(function(c){
@@ -249,18 +302,28 @@ document.documentElement.classList.add('js');
   chipsEl.innerHTML = '<span class="chip on" data-s="">全部</span>' +
     srcs.map(function(s){
       return '<span class="chip" data-s="' + s.replace(/"/g,'&quot;') + '">' + s + '</span>';
-    }).join('');
+    }).join('') + '<span class="chip" data-unread="1">未睇過</span>';
   Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(ch){
     ch.addEventListener('click', function(){
+      if (ch.getAttribute('data-unread') !== null) {   /* 「未睇過」係獨立開關 */
+        unreadOnly = !unreadOnly;
+        ch.classList.toggle('on', unreadOnly);
+        applyFilter();
+        return;
+      }
       currentSutra = ch.getAttribute('data-s');
-      Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(x){ x.classList.remove('on'); });
+      Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(x){
+        if (x.getAttribute('data-unread') === null) x.classList.remove('on');
+      });
       ch.classList.add('on');
       applyFilter();
     });
   });
   function applyFilter(){
     cards.forEach(function(c){
-      c.style.display = (!currentSutra || c.getAttribute('data-sutra') === currentSutra) ? '' : 'none';
+      var ok = (!currentSutra || c.getAttribute('data-sutra') === currentSutra);
+      if (ok && unreadOnly && (counts[cardId(c)] || 0) > 0) ok = false;
+      c.style.display = ok ? '' : 'none';
     });
     $('randSutra').disabled = !currentSutra;
     $('barInfo').textContent = currentSutra || '全部';
@@ -317,6 +380,43 @@ document.documentElement.classList.add('js');
   $('rand').addEventListener('click', function(){ randFrom(cards); });
   $('randSutra').addEventListener('click', function(){
     randFrom(cards.filter(function(c){ return c.getAttribute('data-sutra') === currentSutra; }));
+  });
+
+  /* ---- 備份（匯出 JSON 檔）／還原（讀 JSON 檔） ---- */
+  $('bkup').addEventListener('click', function(){
+    var data = {app:"cbeta-story-counts", version:1,
+                exported:new Date().toISOString(), counts:counts};
+    var blob = new Blob([JSON.stringify(data, null, 1)], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "cbeta-counts-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  var rstrFile = $('rstrFile');
+  $('rstr').addEventListener('click', function(){ rstrFile.click(); });
+  rstrFile.addEventListener('change', function(){
+    var f = rstrFile.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try {
+        var obj = JSON.parse(rd.result);
+        var src = (obj && obj.counts) || obj;
+        if (typeof src !== "object" || src === null || Array.isArray(src)) throw 0;
+        counts = {};
+        Object.keys(src).forEach(function(k){
+          var n = parseInt(src[k], 10);
+          if (n > 0) counts[k] = n;
+        });
+        saveCounts();
+        Array.prototype.forEach.call(document.querySelectorAll('.star'), renderStar);
+        renderStats(); applyFilter();
+        alert("還原完成：" + Object.keys(counts).length + " 條紀錄");
+      } catch (e) { alert("還原失敗：檔案格式唔啱"); }
+    };
+    rd.readAsText(f);
+    rstrFile.value = "";
   });
 
   applyFilter();
