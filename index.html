@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>佛典故事集 · CBETA</title>
+<title>佛典集 · CBETA</title>
 <style>
 :root{
   --bg:#fbf8f2; --panel:#fffdf9; --ink:#2b2117; --ink2:#5a4633; --ink3:#8a7660;
@@ -31,12 +31,20 @@ header{
 .h-count{font-size:12.5px;color:var(--ink3);white-space:nowrap;flex:1}
 .h-sub{font-size:12.5px;color:var(--ink3);max-width:820px;margin:3px auto 0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;max-width:820px;margin:10px auto 0}
+html:not(.js) .chip{display:none}
 .chip{
   border:1px solid var(--line2);background:var(--accent-soft);color:var(--ink2);
   font-size:12.5px;padding:5px 13px;border-radius:999px;cursor:pointer;user-select:none;
 }
-html:not(.js) .chip{display:none}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.sep{background:none;border:none;color:var(--ink3);padding:5px 2px;cursor:default}
+.resume-chip{
+  display:none;max-width:820px;margin:8px auto 0;width:fit-content;
+  border:1px solid var(--accent);background:#fff;color:var(--accent);
+  border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer;letter-spacing:.03em;
+}
+html.js .resume-chip{display:block}
+.resume-chip[hidden]{display:none}
 .wrap{max-width:820px;margin:16px auto 0;padding:0 16px calc(96px + var(--sab))}
 .idx-h{font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.25em;margin:4px 2px 10px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;scroll-margin-top:150px}
@@ -53,13 +61,22 @@ html:not(.js) .card-head{cursor:default}
 .card-body{padding:0 16px 16px}
 html.js .card-body{display:none}
 html.js .card.open .card-body{display:block}
-.card-tr{border:1px dashed var(--line2);border-radius:10px;padding:12px 14px;background:#fff;cursor:pointer}
+.card-tr{border:1px dashed var(--line2);border-radius:10px;padding:12px 14px;background:#fff;cursor:pointer;margin-top:10px}
 html:not(.js) .card-tr{cursor:default}
 .card-tr:active{background:var(--accent-soft)}
 .tr-hint{font-size:12px;color:var(--accent);margin-top:8px;letter-spacing:.1em}
 .sec-h{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.25em;margin-bottom:8px;display:flex;align-items:center;gap:10px}
 .sec-h::after{content:"";flex:1;border-top:1px dashed var(--line)}
 .card-tr p{font-size:16px;text-align:justify}
+/* ---- 全文模式：句子級對照 ---- */
+.full-orig p{font-size:16.5px;text-align:justify}
+.s{cursor:pointer;border-radius:4px;transition:background .15s}
+.s:hover{background:var(--accent-soft)}
+.s.on{background:#ffefc9}
+.tr-line{
+  display:block;background:var(--accent-soft);border:1px dashed var(--line2);
+  border-radius:8px;padding:8px 12px;margin:6px 0;font-size:15.5px;color:var(--ink2);
+}
 .verse{background:var(--accent-soft);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;font-size:16px;margin-bottom:10px}
 .orig-data{display:none}
 html:not(.js) .orig-data{display:block;margin-top:14px}
@@ -80,7 +97,6 @@ html:not(.js) .orig-data{display:block;margin-top:14px}
 html.js .btn-rand{display:inline-flex}
 .btn-rand:active{transform:scale(.96)}
 .btn-rand:disabled{opacity:.35;pointer-events:none}
-/* 底部 fixed bar：兩個隨機掣＋當前經 */
 .bottombar{
   position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;
   justify-content:space-between;gap:10px;
@@ -94,10 +110,12 @@ html.js .bottombar{display:flex}
 html.js .statline{display:block}
 .star{margin-left:auto;border:none;background:none;cursor:pointer;font-size:15px;color:var(--ink3);padding:2px 6px;border-radius:8px;white-space:nowrap;font-family:inherit}
 .star.on{color:#b8860b;font-weight:700}
+.fav{margin-left:2px;border:none;background:none;cursor:pointer;font-size:14px;padding:2px 6px;border-radius:8px;opacity:.35;filter:grayscale(1)}
+.fav.on{opacity:1;filter:none;background:var(--accent-soft)}
 .toolrow{display:none;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 html.js .toolrow{display:flex}
 footer{border-top:1px solid var(--line);padding:24px 16px calc(26px + var(--sab));text-align:center;font-size:12.5px;color:var(--ink3);line-height:2}
-/* ---- modal：點語譯出原文，點框外關閉 ---- */
+/* ---- modal ---- */
 .modal{position:fixed;inset:0;z-index:60;background:rgba(43,33,23,.5);display:none;align-items:flex-end;justify-content:center}
 .modal.show{display:flex}
 .modal-box{
@@ -123,12 +141,13 @@ footer{border-top:1px solid var(--line);padding:24px 16px calc(26px + var(--sab)
 
 <header>
   <div class="h-row">
-    <div class="h-title">佛典故事集</div>
+    <div class="h-title">佛典集</div>
     <div class="h-count" id="count">共 88 則</div>
   </div>
-  <div class="h-sub">漢譯佛典中的故事與譬喻 · 原文據 CBETA 電子佛典 · 點語譯對照原文</div>
+  <div class="h-sub">漢譯佛典 · 原文據 CBETA 電子佛典 · 故事卡撳語譯對照原文 · 全文卡撳句子即睇翻譯</div>
   <div class="chips" id="chips"></div>
   <div class="statline" id="statline"></div>
+  <div class="resume-chip" id="resume" hidden>📖 繼續閱讀</div>
 </header>
 
 <div class="wrap">
@@ -229,8 +248,8 @@ footer{border-top:1px solid var(--line);padding:24px 16px calc(26px + var(--sab)
 
 <nav class="bottombar">
   <button class="btn-rand alt" id="randSutra" type="button" disabled>📖 本經隨機</button>
-  <span class="bar-info" id="barInfo">全部</span>
-  <button class="btn-rand" id="rand" type="button">🎲 全部隨機</button>
+  <span class="bar-info" id="barInfo">故事</span>
+  <button class="btn-rand" id="rand" type="button">🎲 隨機</button>
 </nav>
 
 <div class="modal" id="modal">
@@ -249,7 +268,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px calc(26px + var(--sab)
 
 <footer>
   資料來源：<a href="https://cbetaonline.dila.edu.tw/" target="_blank" rel="noopener">CBETA 電子佛典集成</a>（中華電子佛典協會）<br>
-  本站為個人研讀用途，自動整理，如有錯漏請以 CBETA 原文為準。
+  本站為個人研讀用途，自動整理，語譯僅供輔助，一切請以 CBETA 原文為準。
   <div class="toolrow">
     <button class="btn" id="bkup" type="button">📤 備份觀看紀錄</button>
     <button class="btn" id="rstr" type="button">📥 還原紀錄</button>
@@ -259,59 +278,65 @@ footer{border-top:1px solid var(--line);padding:24px 16px calc(26px + var(--sab)
 
 <script>
 /* ============================================================
- * 交互（對照原版 V2 修正版）：
- *   · 頂部經名 chips filter（冇則數、冇「只睇佛說」）
- *   · 目錄 accordion：項目只得編號＋標題＋經名（冇 hashtag）
- *   · 撳目錄項目 → 展開顯示語譯 → 撳語譯 → modal 顯示原文
- *   · 撳框外 / ✕ / 關閉掣 / Esc 關 modal；modal 底部有 CBETA 原典 ↗
- *   · 兩個隨機掣喺底部 fixed bar（全部隨機 / 本經隨機）
- *   · 冇 JS：全部內容直接展開可讀（純靜態優先）
- *
- * build.py 合約（只有一個注入位）：
- *   用正則 <!--__STATIC_CARDS__-->[\s\S]*?<!--/__STATIC_CARDS__-->
- *   成段換成由 data/sutras.json 預渲染嘅卡片 HTML（renderer 喺 build.py）。
- *
- * 每筆資料欄位（data/sutras.json）：
- *   id, title, sutra, tags[], content(一句摘要),
- *   storyBackgroundOriginalFull(經文原文, 必須逐字出自CBETA),
- *   storyBackgroundModernLong(現代語譯),
- *   verseOriginal(偈頌原文, 可空), 白話直譯(偈頌白話, 可空),
- *   cbetaUrl, addedAt(選填; 「新增」badge 喺 build 時刻烘焙)
+ * V3 template：雙 mode（故事 / 全文）
+ *  · 故事卡（冇 data-mode）：撳語譯 → modal 顯示原文（同 V2）
+ *  · 全文卡（data-mode="full"）：展開=原文（renderer 已包好 .s 句span）
+ *    撳句 → 該句下方插入語譯框；再撳收起；「全譯」→ modal
+ *  · 兩層 chips：mode（故事/全文/全部）＋經名；random 跟 scope
+ *  · 繼續閱讀：localStorage 記低最後撳嘅句，一撳還原位
+ * build.py 合約：唯一注入位 <!--__STATIC_CARDS__-->
+ * 每筆欄位：id, title, sutra, mode(可空), tags[], content,
+ *   storyBackgroundOriginalFull, storyBackgroundModernLong,
+ *   pairs([[o,t]..]，全文卡用), verseOriginal(可空), 白話直譯(可空),
+ *   cbetaUrl, srcFile, addedAt
  * ========================================================== */
 document.documentElement.classList.add('js');
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
+  var list = $('list');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var currentSutra = "";
+  var currentMode = "story";           // 預設：故事 mode（唔會新舊撈亂）
+  var unreadOnly = false;
+  var MODE_LABEL = {story:"故事", full:"全文"};
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function modeOf(c){ return c.getAttribute('data-mode') || 'story'; }
 
-  /* ---- 觀看次數（localStorage；備份＝匯出 JSON，唔經任何 server） ---- */
+  /* ---- 觀看次數（localStorage） ---- */
   var LS = "cbeta_counts_v1";
   var counts = {};
   try { counts = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) { counts = {}; }
-  var unreadOnly = false;
   function saveCounts(){ try { localStorage.setItem(LS, JSON.stringify(counts)); } catch(e){} }
+  var LS_FAV = "cbeta_fav_v1";
+  var favs = {};
+  try { favs = JSON.parse(localStorage.getItem(LS_FAV) || "{}"); } catch (e) { favs = {}; }
+  var favOnly = false;
+  function saveFavs(){ try { localStorage.setItem(LS_FAV, JSON.stringify(favs)); } catch(e){} }
+  function renderFav(btn){ btn.classList.toggle("on", !!favs[btn.getAttribute("data-id")]); }
   function cardId(c){ return c.id ? c.id.replace(/^c-/, "") : ""; }
   function renderStar(btn){
     var n = counts[btn.getAttribute("data-id")] || 0;
     btn.textContent = n > 0 ? "★ ×" + n : "☆";
     btn.classList.toggle("on", n > 0);
   }
-  var statline = document.getElementById("statline");
+  var statline = $('statline');
   function renderStats(){
-    var watched = 0, reread = 0;
+    var watched = 0, reread = 0, favn = 0;
     cards.forEach(function(c){
       var n = counts[cardId(c)] || 0;
       if (n > 0) watched++;
       if (n > 1) reread += n - 1;
+      if (favs[cardId(c)]) favn++;
     });
     statline.textContent = "已觀看 " + watched + " / " + cards.length + " 則" +
-      (reread ? " · 重讀 " + reread + " 次" : "") + "（紀錄只存喺呢部機，記得備份）";
+      (reread ? " · 重讀 " + reread + " 次" : "") +
+      (favn ? " · \u{1F516} " + favn : "") + "（紀錄只存喺呢部機，記得備份）";
   }
   cards.forEach(function(c){
     var b = document.createElement("button");
-    b.type = "button";
-    b.className = "star";
+    b.type = "button"; b.className = "star";
     b.setAttribute("data-id", cardId(c));
     renderStar(b);
     b.addEventListener("click", function(ev){
@@ -323,54 +348,93 @@ document.documentElement.classList.add('js');
     });
     var head = c.querySelector(".card-head");
     if (head) head.appendChild(b);
+    var fb2 = document.createElement("button");
+    fb2.type = "button"; fb2.className = "fav";
+    fb2.setAttribute("data-id", cardId(c));
+    fb2.textContent = "\u{1F516}"; fb2.title = "真儲存星星";
+    renderFav(fb2);
+    fb2.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var id = fb2.getAttribute("data-id");
+      if (favs[id]) delete favs[id]; else favs[id] = 1;
+      saveFavs(); renderFav(fb2); renderStats();
+      if (favOnly) applyFilter();
+    });
+    if (head) head.appendChild(fb2);
   });
   renderStats();
 
-  /* ---- 頂部經名 filter ---- */
-  var srcs = [];
-  cards.forEach(function(c){
-    var s = c.getAttribute('data-sutra');
-    if (s && srcs.indexOf(s) < 0) srcs.push(s);
-  });
-  srcs.sort();
-  var chipsEl = $('chips');
-  chipsEl.innerHTML = '<span class="chip on" data-s="">全部</span>' +
-    srcs.map(function(s){
-      return '<span class="chip" data-s="' + s.replace(/"/g,'&quot;') + '">' + s + '</span>';
-    }).join('') + '<span class="chip" data-unread="1">未睇過</span>';
-  Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(ch){
-    ch.addEventListener('click', function(){
-      if (ch.getAttribute('data-unread') !== null) {   /* 「未睇過」係獨立開關 */
-        unreadOnly = !unreadOnly;
-        ch.classList.toggle('on', unreadOnly);
-        applyFilter();
-        return;
-      }
-      currentSutra = ch.getAttribute('data-s');
-      Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(x){
-        if (x.getAttribute('data-unread') === null) x.classList.remove('on');
-      });
-      ch.classList.add('on');
-      applyFilter();
+  /* ---- 兩層 chips ---- */
+  var modes = [];
+  cards.forEach(function(c){ var m = modeOf(c); if (modes.indexOf(m) < 0) modes.push(m); });
+  function buildChips(){
+    var html = "";
+    ["story","full","all"].forEach(function(m){
+      if (m !== "all" && modes.indexOf(m) < 0) return;
+      html += '<span class="chip' + (currentMode===m?' on':'') + '" data-m="' + m + '">'
+            + (MODE_LABEL[m] || "全部") + '</span>';
     });
-  });
+    var scope = cards.filter(function(c){ return currentMode==='all' || modeOf(c)===currentMode; });
+    var srcs = [];
+    scope.forEach(function(c){
+      var s = c.getAttribute('data-sutra');
+      if (s && srcs.indexOf(s) < 0) srcs.push(s);
+    });
+    srcs.sort();
+    if (srcs.length){
+      html += '<span class="chip sep">|</span>';
+      html += '<span class="chip' + (currentSutra===''?' on':'') + '" data-s="">全部</span>';
+      srcs.forEach(function(s){
+        html += '<span class="chip' + (currentSutra===s?' on':'') + '" data-s="' + esc(s) + '">' + esc(s) + '</span>';
+      });
+    }
+    html += '<span class="chip' + (unreadOnly?' on':'') + '" data-unread="1">未睇過</span>';
+    html += '<span class="chip' + (favOnly?' on':'') + '" data-fav="1">\u{1F516} 已儲存</span>';
+    $('chips').innerHTML = html;
+    Array.prototype.forEach.call($('chips').querySelectorAll('.chip'), function(ch){
+      ch.addEventListener('click', function(){
+        if (ch.getAttribute('data-fav') !== null){
+          favOnly = !favOnly; applyFilter(); return;
+        }
+        if (ch.getAttribute('data-unread') !== null){
+          unreadOnly = !unreadOnly; applyFilter(); return;
+        }
+        if (ch.getAttribute('data-m') !== null){
+          currentMode = ch.getAttribute('data-m'); currentSutra = "";
+          applyFilter(); return;
+        }
+        currentSutra = ch.getAttribute('data-s');
+        applyFilter();
+      });
+    });
+  }
   function applyFilter(){
     cards.forEach(function(c){
-      var ok = (!currentSutra || c.getAttribute('data-sutra') === currentSutra);
+      var ok = (currentMode==='all' || modeOf(c)===currentMode)
+            && (!currentSutra || c.getAttribute('data-sutra')===currentSutra);
       if (ok && unreadOnly && (counts[cardId(c)] || 0) > 0) ok = false;
+      if (ok && favOnly && !favs[cardId(c)]) ok = false;
       c.style.display = ok ? '' : 'none';
     });
     $('randSutra').disabled = !currentSutra;
-    $('barInfo').textContent = currentSutra || '全部';
+    var mtxt = currentMode==='all' ? '全部' : (MODE_LABEL[currentMode] || currentMode);
+    $('barInfo').textContent = (currentSutra ? currentSutra + ' · ' : '') + mtxt;
+    buildChips();
   }
 
-  /* ---- 目錄 accordion：單開 ---- */
+  /* ---- 目錄 accordion：單開；展開時記位置 ---- */
+  var LS_READ = "cbeta_read_v1";
+  function saveBookmark(card, si){
+    try { localStorage.setItem(LS_READ, JSON.stringify({id: cardId(card), si: si})); } catch(e){}
+    renderResume();
+  }
+  function findCard(id){ return cards.filter(function(c){ return cardId(c) === id; })[0] || null; }
   cards.forEach(function(c){
     var head = c.querySelector('.card-head');
     head.addEventListener('click', function(){
       var was = c.classList.contains('open');
       cards.forEach(function(x){ x.classList.remove('open'); });
-      if (!was) c.classList.add('open');
+      if (!was){ c.classList.add('open'); saveBookmark(c, null); }
     });
     var tr = c.querySelector('.card-tr');
     if (tr) tr.addEventListener('click', function(ev){
@@ -379,14 +443,77 @@ document.documentElement.classList.add('js');
     });
   });
 
-  /* ---- modal ---- */
+  /* ---- 全文卡：撳句 → 句下語譯框 ---- */
+  var openSpan = null;
+  function closeTr(card){
+    var b = card.querySelector('.tr-line');
+    if (b) b.remove();
+    if (openSpan && openSpan.closest('.card') === card) openSpan = null;
+  }
+  function toggleTr(s){
+    var card = s.closest('.card');
+    var was = (openSpan === s);
+    closeTr(card);
+    if (was) return;
+    var div = document.createElement('span');
+    div.className = 'tr-line';
+    div.textContent = s.getAttribute('data-t') || '';
+    s.parentNode.insertBefore(div, s.nextSibling);
+    s.classList.add('on');
+    openSpan = s;
+    var si = Array.prototype.indexOf.call(card.querySelectorAll('.s'), s);
+    saveBookmark(card, si);
+  }
+  list.addEventListener('click', function(ev){
+    var t = ev.target;
+    if (!t || !t.classList || !t.classList.contains('s')) return;
+    ev.stopPropagation();
+    toggleTr(t);
+  });
+
+  /* ---- 繼續閱讀 ---- */
+  var resumeBtn = $('resume');
+  function renderResume(){
+    var data = null;
+    try { data = JSON.parse(localStorage.getItem(LS_READ) || 'null'); } catch(e){}
+    var card = data ? findCard(data.id) : null;
+    if (!card){ resumeBtn.hidden = true; return; }
+    var t = card.querySelector('.card-title');
+    resumeBtn.hidden = false;
+    resumeBtn.textContent = '📖 繼續閱讀：' + (t ? t.textContent : data.id);
+  }
+  resumeBtn.addEventListener('click', function(){
+    var data = null;
+    try { data = JSON.parse(localStorage.getItem(LS_READ) || 'null'); } catch(e){}
+    if (!data) return;
+    var card = findCard(data.id);
+    if (!card) return;
+    closeModal();
+    cards.forEach(function(x){ x.classList.remove('open'); });
+    card.classList.add('open');
+    card.scrollIntoView({behavior:'smooth', block:'start'});
+    if (data.si != null){
+      var ss = card.querySelectorAll('.s');
+      var s = ss[data.si];
+      if (s){
+        setTimeout(function(){
+          toggleTr(s);
+          s.scrollIntoView({behavior:'smooth', block:'center'});
+        }, 350);
+      }
+    }
+  });
+  renderResume();
+
+  /* ---- modal（故事卡=原文；全文卡=.orig-data 內放全譯） ---- */
   var modal = $('modal');
   function openModal(c){
     $('modalBadges').innerHTML =
       '<span class="badge dark">' + c.querySelector('.card-no').textContent + '</span>' +
-      '<span class="badge">' + c.getAttribute('data-sutra') + '</span>';
+      '<span class="badge">' + esc(c.getAttribute('data-sutra')) + '</span>';
     $('modalTitle').textContent = c.querySelector('.card-title').textContent;
-    $('modalTags').innerHTML = c.querySelector('.card-tags').innerHTML;
+    var tags = c.querySelector('.card-tags');
+    $('modalTags').innerHTML = tags ? tags.innerHTML : '';
     $('modalBody').innerHTML = c.querySelector('.orig-data').innerHTML;
     $('modalCbeta').href = c.getAttribute('data-cbeta') || '#';
     modal.classList.add('show');
@@ -402,7 +529,8 @@ document.documentElement.classList.add('js');
   $('modalClose').addEventListener('click', closeModal);
   document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeModal(); });
 
-  /* ---- 底部 bar：隨機（自動展開目標故事） ---- */
+  /* ---- random：跟 chips scope ---- */
+  function visibleCards(){ return cards.filter(function(c){ return c.style.display !== 'none'; }); }
   function randFrom(list){
     if (!list.length) return;
     var c = list[Math.floor(Math.random() * list.length)];
@@ -411,16 +539,17 @@ document.documentElement.classList.add('js');
     c.classList.add('open');
     c.scrollIntoView({behavior:'smooth', block:'start'});
     c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+    saveBookmark(c, null);
   }
-  $('rand').addEventListener('click', function(){ randFrom(cards); });
+  $('rand').addEventListener('click', function(){ randFrom(visibleCards()); });
   $('randSutra').addEventListener('click', function(){
-    randFrom(cards.filter(function(c){ return c.getAttribute('data-sutra') === currentSutra; }));
+    randFrom(visibleCards().filter(function(c){ return c.getAttribute('data-sutra') === currentSutra; }));
   });
 
-  /* ---- 備份（匯出 JSON 檔）／還原（讀 JSON 檔） ---- */
+  /* ---- 備份／還原 ---- */
   $('bkup').addEventListener('click', function(){
-    var data = {app:"cbeta-story-counts", version:1,
-                exported:new Date().toISOString(), counts:counts};
+    var data = {app:"cbeta-story-counts", version:2,
+                exported:new Date().toISOString(), counts:counts, favs:favs};
     var blob = new Blob([JSON.stringify(data, null, 1)], {type:"application/json"});
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -444,8 +573,12 @@ document.documentElement.classList.add('js');
           var n = parseInt(src[k], 10);
           if (n > 0) counts[k] = n;
         });
-        saveCounts();
+        var favSrc = (obj && obj.favs) || {};
+        favs = {};
+        Object.keys(favSrc).forEach(function(k){ if (favSrc[k]) favs[k] = 1; });
+        saveCounts(); saveFavs();
         Array.prototype.forEach.call(document.querySelectorAll('.star'), renderStar);
+        Array.prototype.forEach.call(document.querySelectorAll('.fav'), renderFav);
         renderStats(); applyFilter();
         alert("還原完成：" + Object.keys(counts).length + " 條紀錄");
       } catch (e) { alert("還原失敗：檔案格式唔啱"); }
